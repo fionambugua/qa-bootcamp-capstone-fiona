@@ -26,20 +26,31 @@ Testing will cover the UI and the documented API where the API supports the beha
 | Backend code changes | QA is testing the available live site and API, not changing the product. |
 | Unrelated website features | Limited time should be spent on the release requirements and their risks. |
 
+
 ## 3. Assumptions
 
-These assumptions will be checked against the product owner's answers:
+The following behaviours are confirmed by the product owner:
 
-- Product-name search should return products relevant to the entered name.
-- Search should support partial product names. This needs confirmation.
-- Search should handle a query with no matching products by showing a clear empty state.
-- Price-range boundaries should be inclusive: products priced exactly at the minimum or maximum should be included.
-- The category filter should return products belonging to the selected category.
-- Sorting should support ascending and descending order for both name and price.
-- When filters are combined, the results should satisfy all selected criteria.
-- Pagination should not introduce missing or duplicate products when moving between pages.
-- The API's documented price, category and sort parameters should behave as described in its documentation.
-- API support for searching by product name is unverified because no product-name search parameter was identified in the documented GET /products parameters explored so far.
+- Search is case-insensitive.
+- Search matches partial product names anywhere in the name.
+- An empty search displays the full catalogue.
+- Leading and trailing spaces are ignored.
+- Special characters are treated as plain text and must not break the page.
+- Price range boundaries are inclusive.
+- Search, category and price filters can be combined.
+- Sorting applies to all results, not just the visible page.
+- No-result searches display a clear message, never a blank page.
+- Search and filtering should respond within approximately 2 seconds under normal conditions.
+
+The following behaviours remain assumptions because the product owner has not decided them:
+
+- Equal-price products should have a consistent order. The exact tie-breaking rule is not specified.
+- Category multi-selection behaviour is not confirmed.
+- Behaviour when the minimum price exceeds the maximum price is not confirmed.
+- Maximum search length is not specified.
+- Mobile and accessibility requirements are not defined for this release.
+- API support for product-name search remains unverified because no name-search parameter was identified in the API documentation explored.
+
 
 ## 4. Risks
 
