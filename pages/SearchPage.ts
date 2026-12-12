@@ -1,4 +1,4 @@
-import { Page, Locator } from "@playwright/test";
+import { Page, Locator, expect } from "@playwright/test";
 
 export class SearchPage {
   readonly page: Page;
@@ -14,7 +14,11 @@ export class SearchPage {
   }
 
   async open() {
-    await this.page.goto("/");
+    await this.page.goto("/", {
+      waitUntil: "domcontentloaded",
+    });
+
+    await expect(this.searchInput).toBeVisible();
   }
 
   async searchFor(productName: string) {
@@ -28,5 +32,21 @@ export class SearchPage {
         name: `Searched for: ${searchTerm}`,
       })
       .waitFor();
+
+    await expect
+      .poll(
+        async () => {
+          const names = await this.productNames.allTextContents();
+
+          return (
+            names.length > 0 &&
+            names.every((name) =>
+              name.trim().toLowerCase().includes(searchTerm.toLowerCase()),
+            )
+          );
+        },
+        { timeout: 10000 },
+      )
+      .toBe(true);
   }
 }

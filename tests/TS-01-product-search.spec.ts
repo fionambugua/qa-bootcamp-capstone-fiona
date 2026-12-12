@@ -4,40 +4,31 @@ import { SearchPage } from "../pages/SearchPage";
 test("TS-01: Search returns products matching a partial product name", async ({
   page,
 }) => {
-    test.fixme(
-      true,
-      "Search results are inconsistent during automated execution; investigation is pending.",
-    );
   const searchPage = new SearchPage(page);
-  page.on("response", async (response) => {
-    const url = new URL(response.url());
 
-    if (
-      url.hostname === "api.practicesoftwaretesting.com" &&
-      url.pathname === "/products"
-    ) {
-      console.log("API METHOD:", response.request().method());
-      console.log("API URL:", response.url());
+  page.on("pageerror", (error) => {
+    console.log("PAGE ERROR:", error.message);
+  });
 
-      try {
-        const body = await response.json();
-        console.log(
-          "API PRODUCT NAMES:",
-          body.data?.map((product: { name: string }) => product.name),
-        );
-      } catch {
-        console.log("Could not read API response body");
-      }
+  page.on("requestfailed", (request) => {
+    console.log(
+      "REQUEST FAILED:",
+      request.method(),
+      request.url(),
+      request.failure()?.errorText,
+    );
+  });
+
+  page.on("response", (response) => {
+    if (response.status() >= 400) {
+      console.log("HTTP ERROR:", response.status(), response.url());
     }
   });
 
   await searchPage.open();
   await searchPage.searchFor("pliers");
-
-  
   await searchPage.waitForSearchResults("pliers");
 
-  
   await expect(searchPage.productNames.first()).toBeVisible();
 
   const names = await searchPage.productNames.allTextContents();
@@ -46,8 +37,7 @@ test("TS-01: Search returns products matching a partial product name", async ({
 
   expect(names.length).toBeGreaterThan(0);
 
-
   for (const name of names) {
-    expect(name.toLowerCase()).toContain("pliers");
+    expect(name.trim().toLowerCase()).toContain("pliers");
   }
 });

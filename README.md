@@ -1,71 +1,233 @@
-# QA Bootcamp Week 2 Starter
+# Toolshop Release 2.4 — QA Capstone
 
-This is the starting point for Week 2 of the QA bootcamp. During the week you will use it to practise:
+## Project Overview
 
-- TypeScript
-- Playwright (UI testing)
-- Postman (API testing)
-- The Toolshop REST API
+This project focuses on quality assurance testing for the Toolshop Release 2.4 product discovery features.
 
-There are no tests in this repo. You will write them during the week.
+The goal is to verify that shoppers can search for products, filter products by category and price, combine filters, sort results, and navigate through paginated results.
+
+Testing covers the live Toolshop website and its documented API using manual testing and automated tests.
+
+## Features Under Test
+
+- Product search by name.
+- Category filtering.
+- Price range filtering.
+- Combined category and price filters.
+- Sorting products by name and price.
+- Pagination of filtered results.
+- Clear feedback when a search returns no products.
+
+## Technology Stack
+
+- **Language:** TypeScript
+- **Automation framework:** Playwright
+- **Runtime:** Node.js
+- **Package manager:** npm
+- **Testing approach:** UI testing, API testing and exploratory testing
+- **Version control:** Git and GitHub
+
+## Project Structure
+
+```text
+qa-bootcamp-capstone-fiona/
+│
+├── docs/
+│   └── test-plan.md
+│
+├── pages/
+│   └── SearchPage.ts
+│
+├── tests/
+│   ├── smoke.spec.ts
+│   ├── TS-01-product-search.spec.ts
+│   ├── TS-03-category-filter.spec.ts
+│   ├── TS-04-price-filter.spec.ts
+│   └── TS-08-combined-filters.spec.ts
+│
+├── playwright.config.ts
+├── package.json
+├── package-lock.json
+└── README.md
+```
+
+*Note: The structure above reflects the current project files.*
 
 ## Prerequisites
 
-Install these before you start:
+Before setting up the project, ensure you have:
 
-- [Node.js](https://nodejs.org/) (the current LTS version)
-- [Git](https://git-scm.com/)
-- [VS Code](https://code.visualstudio.com/)
+- Node.js installed.
+- npm installed.
+- Git installed.
+- A code editor such as Visual Studio Code.
 
-## Setup
+Verify your installations:
 
-Run these steps in order from a terminal.
+```bash
+node --version
+npm --version
+git --version
+```
 
-1. Clone the repo and open the folder:
+## Installation and Setup
 
-   ```bash
-   git clone <repo-url>
-   cd qa-bootcamp-week2-starter
-   ```
+### 1. Clone the repository
 
-2. Install the dependencies:
+Replace the placeholder below with the actual GitHub repository URL:
 
-   ```bash
-   npm install
-   ```
+```bash
+git clone https://github.com/fionambugua/qa-bootcamp-capstone-fiona.git
+```
 
-3. Install the Chromium browser for Playwright:
+Navigate into the project directory:
 
-   ```bash
-   npx playwright install chromium
-   ```
+```bash
+cd qa-bootcamp-capstone-fiona
+```
 
-4. Copy `.env.example` to `.env`:
+### 2. Install dependencies
 
-   ```bash
-   cp .env.example .env
-   ```
+```bash
+npm install
+```
 
-   `.env` already contains the Toolshop website URL (`TOOLSHOP_URL`) and the Toolshop API URL (`TOOLSHOP_API_URL`). Only change them if your trainer gives you different URLs.
+### 3. Install Playwright browser
 
-5. Check that your setup works:
+```bash
+npx playwright install chromium
+```
 
-   ```bash
-   npm run check
-   ```
+### 4. Configure the environment
 
-   This sends a GET request to the Toolshop API's `/products` endpoint (no login needed). If everything is set up correctly, it prints your Node version, the HTTP status (200), the number of products, and a last line that says `PASS`.
+The project uses the Toolshop website as its base URL.
 
-> **Warning:** never commit `.env`. It is where your own settings and, later in the course, your secrets (keys, tokens, passwords) live. It is listed in `.gitignore` so Git ignores it. Do not remove it from there.
+The Playwright configuration uses:
 
-## Folders
+```typescript
+baseURL: process.env.TOOLSHOP_URL ?? "https://practicesoftwaretesting.com"
+```
 
-| Folder     | What it is for |
-|------------|----------------|
-| `tests/`   | Your Playwright tests. It is empty for now; you will add tests during the week. |
-| `scripts/` | Helper scripts. `check.ts` checks your setup and is run by `npm run check`. |
+The default URL works without additional configuration.
 
-## Scripts
+To use a different environment, create a `.env` file in the project root:
 
-- `npm run check`: checks your `.env` and that you can reach the Toolshop API.
-- `npm test`: runs the Playwright tests in `tests/`.
+```env
+TOOLSHOP_URL=https://practicesoftwaretesting.com
+```
+
+Do not commit secrets or sensitive environment variables.
+
+## Running the Tests
+
+### Run the complete test suite
+
+```bash
+npm test
+```
+
+### Run a specific test
+
+For example:
+
+```bash
+npx playwright test tests/TS-01-product-search.spec.ts
+```
+
+```bash
+npx playwright test tests/TS-03-category-filter.spec.ts
+```
+
+```bash
+npx playwright test tests/TS-04-price-filter.spec.ts
+```
+
+```bash
+npx playwright test tests/TS-08-combined-filters.spec.ts
+```
+
+### Run tests in headed mode
+
+```bash
+npx playwright test --headed
+```
+
+### Run tests with one worker
+
+```bash
+npx playwright test --workers=1
+```
+
+## Test Coverage
+
+| Test ID | Scenario | Test Type | Current Status |
+|---|---|---|---|
+| TS-01 | Search using a valid product name | UI | Passed — Automated |
+| TS-02 | Search with no matching product | UI | Manually verified |
+| TS-03 | Filter products by category | API | Passed — Automated |
+| TS-04 | Filter products by price range | API | Passed — Automated |
+| TS-05 | Include products at price boundaries | API | Pending |
+| TS-06 | Sort products by name ascending | UI/API | Pending |
+| TS-07 | Sort products by price descending | UI/API | Pending |
+| TS-08 | Combine category and price filters | API | Passed — Automated |
+| TS-09 | Navigate through filtered results | API | Pending |
+
+For detailed scenarios, assumptions, risks and execution evidence, refer to [`docs/test-plan.md`](docs/test-plan.md).
+
+## Page Object Model
+
+The project uses the Page Object Model to keep UI interactions separate from test assertions.
+
+`pages/SearchPage.ts` contains the search page locators and reusable actions, including:
+
+- Opening the product page.
+- Entering a search term.
+- Submitting a search.
+- Waiting for search results.
+
+This approach improves test readability and reduces duplication.
+
+## Known Limitations
+
+- TS-02 has been manually checked, but UI automation is not yet complete.
+- TS-05, TS-06, TS-07 and TS-09 still require execution.
+- API product-name search support has not been verified.
+- Tests use a live environment, so product availability, prices and catalogue data may change.
+
+These limitations should be considered when assessing release confidence.
+
+## Test Documentation
+
+Project documentation is maintained in the `docs/` directory:
+
+- `test-plan.md` — scope, assumptions, risks, scenarios, test data and execution results.
+
+## Quality Assurance Approach
+
+Testing follows a risk-based approach:
+
+1. Understand the release requirements and clarify expected behaviour.
+2. Identify risks and prioritise test scenarios.
+3. Explore the application manually before automating.
+4. Automate stable, repeatable scenarios.
+5. Validate API responses and UI behaviour.
+6. Record test results, observations and defects.
+7. Review test evidence before making a release recommendation.
+
+## Release Recommendation
+
+The final release recommendation will be based on:
+
+- Execution results for in-scope scenarios.
+- Defect severity and impact.
+- Search, filtering and sorting accuracy.
+- Test automation results.
+- Known limitations and outstanding risks.
+
+A final recommendation will be documented after the planned testing and CI verification are complete.
+
+---
+
+**Project:** Toolshop Release 2.4 QA Capstone
+**Testing Framework:** Playwright
+**Language:** TypeScript

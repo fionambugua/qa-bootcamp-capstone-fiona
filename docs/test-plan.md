@@ -129,3 +129,30 @@ Do not hard-code product IDs or catalogue counts. Record the product names, IDs 
 - Any untested or uncertain behaviour is clearly disclosed in the release recommendation.
 
 **Release limitation:** this recommendation is based on testing the live Toolshop site and API as a stand-in for Release 2.4. It is conditional on the live environment matching the release candidate. If that cannot be confirmed, the recommendation must state this limitation.
+
+## 8. Execution Results
+
+The following results reflect testing and automation completed during the QA exercise. Results are based on the Toolshop live website and API at the time of execution.
+
+| ID | Execution method | Result | Evidence / observation |
+|---|---|---|---|
+| TS-01 | Playwright UI | passed | Automated search returned consistent product results. No confirmed product defect has been established. |
+| TS-02 | Manual UI | Passed | Searching for `zzqproduct999` displayed `0 products found for 'zzqproduct999'` and `There are no products found.` |
+| TS-03 | Playwright API | Passed | Category-filter test returned products belonging to the selected Pliers category. |
+| TS-04 | Playwright API | Passed | Price-filter test returned products within the selected 10–30 range. |
+| TS-05 | Not executed | Pending | Boundary values still require suitable test data and execution. |
+| TS-06 | Not executed | Pending | Name ascending sort requires execution. |
+| TS-07 | Not executed | Pending | Price descending sort requires execution. |
+| TS-08 | Playwright API | Passed | Combined category and price filters returned products belonging to Pliers and within the 10–30 price range. |
+| TS-09 | Not executed | Pending | Pagination after filtering requires exploratory testing. |
+
+### Automation notes
+
+- TS-03, TS-04 and TS-08 have automated API coverage.
+- TS-01 passed
+- TS-02 has been manually verified; UI automation remains to be completed.
+- The remaining scenarios require execution before final release confidence can be assessed.
+
+### Execution limitations
+
+Test results reflect the live website and API at the time of execution. Product catalogue contents, prices and identifiers may change. The automated tests should therefore validate expected behaviour rather than depend on fixed catalogue counts.
