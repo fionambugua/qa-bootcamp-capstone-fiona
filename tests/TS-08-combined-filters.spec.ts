@@ -7,7 +7,7 @@ test("TS-08: Combined category and price filters return matching products", asyn
     "https://api.practicesoftwaretesting.com/products",
     {
       params: {
-        by_category: "01M9H6DBN186NM1Z6CD1BXJGRY",
+        by_category: "01M9Q6NG1PTAN27WQZC5X6GZB4",
         between: "price,10,30",
       },
     },
@@ -22,7 +22,7 @@ test("TS-08: Combined category and price filters return matching products", asyn
 
   for (const product of body.data) {
     expect(product.category.name).toBe("Pliers");
-    expect(product.category.id).toBe("01M9H6DBN186NM1Z6CD1BXJGRY");
+    expect(product.category.id).toBe("01M9Q6NG1PTAN27WQZC5X6GZB4");
     expect(product.price).toBeGreaterThanOrEqual(10);
     expect(product.price).toBeLessThanOrEqual(30);
   }

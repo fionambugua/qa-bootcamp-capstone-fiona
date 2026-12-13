@@ -7,7 +7,7 @@ test("TS-03: Category filter returns products belonging to the selected category
     "https://api.practicesoftwaretesting.com/products",
     {
       params: {
-        by_category: "01M9H6DBN186NM1Z6CD1BXJGRY",
+        by_category: "01M9Q6NG1PTAN27WQZC5X6GZB4",
       },
     },
   );
@@ -21,6 +21,6 @@ test("TS-03: Category filter returns products belonging to the selected category
 
   for (const product of body.data) {
     expect(product.category.name).toBe("Pliers");
-    expect(product.category.id).toBe("01M9H6DBN186NM1Z6CD1BXJGRY");
+    expect(product.category.id).toBe("01M9Q6NG1PTAN27WQZC5X6GZB4");
   }
 });
