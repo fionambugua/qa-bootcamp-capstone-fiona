@@ -3,11 +3,26 @@ import { test, expect } from "@playwright/test";
 test("TS-03: Category filter returns products belonging to the selected category", async ({
   request,
 }) => {
+  const categoriesResponse = await request.get(
+    "https://api.practicesoftwaretesting.com/categories",
+  );
+
+  expect(categoriesResponse.status()).toBe(200);
+
+  const categories = await categoriesResponse.json();
+
+  const pliersCategory = categories.find(
+    (category: { id: string; name: string }) =>
+      category.name === "Pliers",
+  );
+
+  expect(pliersCategory).toBeTruthy();
+
   const response = await request.get(
     "https://api.practicesoftwaretesting.com/products",
     {
       params: {
-        by_category: "01M9Q6NG1PTAN27WQZC5X6GZB4",
+        by_category: pliersCategory.id,
       },
     },
   );
@@ -21,6 +36,6 @@ test("TS-03: Category filter returns products belonging to the selected category
 
   for (const product of body.data) {
     expect(product.category.name).toBe("Pliers");
-    expect(product.category.id).toBe("01M9Q6NG1PTAN27WQZC5X6GZB4");
+    expect(product.category.id).toBe(pliersCategory.id);
   }
 });
